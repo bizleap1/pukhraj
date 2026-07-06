@@ -1,0 +1,93 @@
+import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+
+const CustomCursor = () => {
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+
+  useEffect(() => {
+    const updateMousePosition = (e) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+
+    const handleMouseOver = (e) => {
+      if (
+        e.target.tagName.toLowerCase() === 'button' ||
+        e.target.tagName.toLowerCase() === 'a' ||
+        e.target.closest('button') ||
+        e.target.closest('a')
+      ) {
+        setIsHovering(true);
+      } else {
+        setIsHovering(false);
+      }
+    };
+
+    window.addEventListener('mousemove', updateMousePosition);
+    window.addEventListener('mouseover', handleMouseOver);
+
+    // Hide default cursor globally
+    document.body.style.cursor = 'none';
+
+    return () => {
+      window.removeEventListener('mousemove', updateMousePosition);
+      window.removeEventListener('mouseover', handleMouseOver);
+      document.body.style.cursor = 'auto';
+    };
+  }, []);
+
+  const variants = {
+    default: {
+      x: mousePosition.x - 8,
+      y: mousePosition.y - 8,
+      scale: 1,
+      backgroundColor: 'transparent',
+      border: '1px solid #C9A46A', // gold-accent
+      transition: {
+        type: 'spring',
+        mass: 0.1,
+        stiffness: 800,
+        damping: 30,
+      }
+    },
+    hover: {
+      x: mousePosition.x - 24,
+      y: mousePosition.y - 24,
+      scale: 1,
+      backgroundColor: 'rgba(201, 164, 106, 0.1)',
+      border: '1px solid #E7C78F', // gold-champagne
+      width: 48,
+      height: 48,
+      transition: {
+        type: 'spring',
+        mass: 0.1,
+        stiffness: 800,
+        damping: 30,
+      }
+    }
+  };
+
+  return (
+    <>
+      <motion.div
+        className="fixed top-0 left-0 w-4 h-4 rounded-full pointer-events-none z-[9999] mix-blend-difference"
+        variants={variants}
+        animate={isHovering ? 'hover' : 'default'}
+      />
+      <motion.div 
+        className="fixed top-0 left-0 w-1.5 h-1.5 bg-gold-accent rounded-full pointer-events-none z-[9999]"
+        animate={{
+          x: mousePosition.x - 3,
+          y: mousePosition.y - 3,
+        }}
+        transition={{
+          type: 'tween',
+          ease: 'linear',
+          duration: 0
+        }}
+      />
+    </>
+  );
+};
+
+export default CustomCursor;

@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Vogue Dark Palette */
+  --color-bg: #0a0a0a; /* Deep Black */
+  --color-bg-alt: #111111; /* Slightly lighter black */
+  --color-primary-text: #ffffff; /* Crisp White */
+  --color-secondary-text: #a1a1aa; /* Soft Gray */
+  --color-border: #27272a; /* Dark Gray Border */
+  
+  --color-maroon: #ffffff; /* Replaced with White for monochrome look */
+  --color-gold: #cccccc; /* Replaced with Silver/Light Gray */
+  --color-gold-light: #999999;
+  
+  /* Vogue Fonts */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-primary-text);
+  line-height: 1.6;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-maroon);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Minimalist Editorial Buttons */
+.btn-primary {
+  background-color: transparent;
+  color: var(--color-primary-text);
+  border: none;
+  border-bottom: 1px solid var(--color-primary-text);
+  padding: 8px 0;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border-radius: 0;
+}
+
+.btn-primary:hover {
+  color: var(--color-secondary-text);
+  border-bottom-color: var(--color-secondary-text);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary-text);
+  border: 1px solid var(--color-primary-text);
+  padding: 14px 40px;
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border-radius: 0;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary-text);
+  color: var(--color-bg);
+}
+
+/* Minimalist Typography Helpers */
+.text-label {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 0.75rem;
+  color: var(--color-secondary-text);
+}
+
+/* Vogue Specific Utilities */
+.vogue-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.vogue-subheading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-style: italic;
+  font-weight: 400;
+}
